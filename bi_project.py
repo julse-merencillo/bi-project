@@ -213,7 +213,7 @@ def plot_numeric_distribution_altair(df, feature):
         height=300
     )
     
-    return hist | box
+    return hist, box
 
 def plot_confusion_matrix_altair(conf_matrix):
     # Convert matrix to Tidy DataFrame for Altair
@@ -415,8 +415,13 @@ def app():
         numeric_feature = st.selectbox("Select Numeric Feature", 
                                        options=['tenure', 'MonthlyCharges', 'TotalCharges'])
         
-        chart = plot_numeric_distribution_altair(df_filtered, numeric_feature)
-        st.altair_chart(chart, use_container_width=True)
+        hist_chart, box_chart = plot_numeric_distribution_altair(df_filtered, numeric_feature)
+        c3, c4 = st.columns(2)
+
+        with c3:
+            st.altair_chart(hist_chart, use_container_width=True)
+        with c4:
+            st.altair_chart(box_chart, use_container_width=True)
         
         st.markdown("---")
         
